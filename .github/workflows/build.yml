@@ -24,8 +24,6 @@ jobs:
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.rust_target || '' }}
-        with:
           components: clippy
 
       - name: Cache cargo registry and build
@@ -99,6 +97,7 @@ jobs:
             patchelf
 
       - name: cargo build --release
+        shell: bash
         run: |
           if [ -n "${{ matrix.rust_target }}" ]; then
             cargo build --release --locked --target "${{ matrix.rust_target }}"
